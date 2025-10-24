@@ -42,13 +42,43 @@ function aggregate(query) {
   return res;
 }
 
+function stats_row(engines, name, className, stat) {
+  return <tr className={className + "-row"}>
+            <td>{name}</td>
+            {
+              Object.entries(engines).map(kv => {
+                var engine = kv[0];
+                var engine_stats = kv[1];
+                if (engine_stats !== undefined) {
+                  return <td key={"result-" + engine}>
+                    {numberWithCommas(engine_stats[stat])} μs
+                </td>;
+                } else {
+                  return <td key={"result-" + engine}>
+                    Some Unsupported Queries
+                </td>;
+                }
+              })
+            }
+          </tr>;
+}
+
+function details_list(engine_details) {
+  return <ul className="details">
+    {
+      engine_details.map(detail => {
+        return <li>{detail}</li>;
+      })
+    }
+    </ul>;
+}
 
 class Benchmark extends React.Component {
 
   constructor(props) {
     super(props);
     this.state = {
-      mode: "TOP_10_COUNT",
+      mode: "TOP_10",
       tag: null
     };
   }
@@ -68,7 +98,7 @@ class Benchmark extends React.Component {
 
   filterQueries(queries) {
     let tag = this.state.tag;
-    if (tag !== undefined) {
+    if (tag !== null) {
       return queries.filter(query => query.tags.indexOf(tag) >= 0);
     } else {
       return queries;
@@ -78,26 +108,41 @@ class Benchmark extends React.Component {
   generateDataView() {
     var engines = {}
     var queries = {}
-    var mode_data = this.props.data[this.state.mode];
+    var details = this.props.data.details;
+    var mode_data = this.props.data.results[this.state.mode];
     for (var engine in mode_data) {
       var engine_queries = mode_data[engine];
       engine_queries = Array.from(this.filterQueries(engine_queries));
       engine_queries = engine_queries.map(aggregate);
       var total = 0
+      var p50 = 0
+      var p90 = 0
+      var p99 = 0
       var unsupported = false
+      var all_latencies = []
       for (var query of engine_queries) {
         if (query.unsupported) {
           unsupported = true;
         } else {
           total += query.min;
+          all_latencies.push(query.min);
         }
       }
       if (unsupported) {
         total = undefined;
+        p50 = undefined;
+        p90 = undefined;
+        p99 = undefined;
       } else {
         total = (total / engine_queries.length) | 0;
+        if (all_latencies.length !== 0) {
+          all_latencies.sort(function(a, b) { return a - b; });
+          p50 = all_latencies[Math.round((all_latencies.length - 1) * 0.5)];
+          p90 = all_latencies[Math.round((all_latencies.length - 1) * 0.9)];
+          p99 = all_latencies[Math.round((all_latencies.length - 1) * 0.99)];
+        }
       }
-      engines[engine] = total;
+      engines[engine] = unsupported ? undefined : { "average": total, "p50": p50, "p90": p90, "p99": p99 };
       for (let query of engine_queries) {
         var query_data = {};
         if (queries[query.query] !== undefined) {
@@ -140,7 +185,7 @@ class Benchmark extends React.Component {
         query_data[max_engine].className = "slowest";
       }
     }
-    return { engines, queries };
+    return { engines, queries, details };
   }
 
   render() {
@@ -165,29 +210,15 @@ class Benchmark extends React.Component {
           <tr>
             <th>Query</th>
             {
-              Object.keys(data_view.engines).map((engine) => <th key={"col-" + engine}>{engine}</th>)
+              Object.keys(data_view.engines).map((engine) => <th key={"col-" + engine}><details><summary>{engine}</summary>{ details_list(data_view.details[engine]) }</details></th>)
             }
           </tr>
         </thead>
         <tbody>
-          <tr className="average-row">
-            <td>AVERAGE</td>
-            {
-              Object.entries(data_view.engines).map(kv => {
-                var engine = kv[0];
-                var engine_stats = kv[1];
-                if (engine_stats !== undefined) {
-                  return <td key={"result-" + engine}>
-                    {numberWithCommas(engine_stats)} μs
-                </td>;
-                } else {
-                  return <td key={"result-" + engine}>
-                    Some Unsupported Queries
-                </td>;
-                }
-              })
-            }
-          </tr>
+          { stats_row(data_view.engines, "AVERAGE", "average", "average") }
+          { stats_row(data_view.engines, "P50", "percentile", "p50") }
+          { stats_row(data_view.engines, "P90", "percentile", "p90") }
+          { stats_row(data_view.engines, "P99", "percentile", "p99") }
           {
             Object.entries(data_view.queries).map(kv => {
               var query = kv[0];
@@ -223,13 +254,13 @@ $(function () {
     var modes = [];
     var engines = [];
     var tags_set = new Set();
-    for (var mode in data) {
+    for (var mode in data.results) {
       modes.push(mode);
     }
-    for (var engine in data[modes[0]]) {
+    for (var engine in data.results[modes[0]]) {
       engines.push(engine);
     }
-    for (var query of data[modes[0]][engines[0]]) {
+    for (var query of data.results[modes[0]][engines[0]]) {
       for (var tag of query.tags) {
         tags_set.add(tag);
       }

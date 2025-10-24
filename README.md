@@ -50,8 +50,8 @@ environment:
  - Processor Intel(R) Core(TM) i7-13700H
  - SK hynix 2TB SSD PCIe 4.0 NVMe M.2
  - Ubuntu 24.04 LTS
- - Rust 1.79
- - OpenJDK 17
+ - Rust 1.90
+ - OpenJDK 21
 
 ## Engine specific detail
 

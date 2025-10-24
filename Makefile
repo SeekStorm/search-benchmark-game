@@ -3,16 +3,12 @@ export
 
 WIKI_SRC = "https://www.dropbox.com/s/wwnfnu441w1ec9p/wiki-articles.json.bz2"
 
-# COMMANDS ?=  TOP_100 TOP_100_COUNT COUNT
-COMMANDS ?= TOP_10_COUNT TOP_10 COUNT
+COMMANDS ?=  TOP_10_COUNT TOP_10 COUNT
 
-# ENGINES ?= pisa-0.8.2 rucene-0.1 bleve-0.8.0-scorch bluge-0.2.2
-
-# single field search
-# ENGINES ?= seekstorm-0.1.15-singlefield tantivy-0.22-singlefield lucene-9.9.2-singlefield 
-
-# multi field search
-ENGINES ?= seekstorm-0.1.15-multifield tantivy-0.22-multifield lucene-9.9.2-multifield
+# ENGINES ?= tantivy-0.25 lucene-10.3.0 lucene-10.3.0-bp seekstorm-0.14.1 seekstorm-1.0.0
+# ENGINES ?= tantivy-0.25-multifield lucene-10.3.0-bp-multifield seekstorm-1.0.0-multifield
+ENGINES ?= tantivy-0.25 lucene-10.3.0-bp seekstorm-1.0.0
+# ENGINES ?= seekstorm-1.0.0 seekstorm-0.14.1
 PORT ?= 8080
 
 help:

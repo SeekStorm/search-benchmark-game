@@ -19,12 +19,13 @@ class SearchClient:
         print(cwd)
         self.process = subprocess.Popen(["make", "--no-print-directory", "serve"],
             cwd=cwd,
-            # https://github.com/Tony-X/search-benchmark-game/issues/29
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            stdin=subprocess.PIPE,
-            bufsize=0, # no buffering
-            )
+
+ # https://github.com/Tony-X/search-benchmark-game/issues/29
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        stdin=subprocess.PIPE,
+        bufsize=0, # no buffering
+        )
 
     def query(self, query, command):
         query_line = "%s\t%s\n" % (command, query)
@@ -79,7 +80,7 @@ def printProgressBar (progress, prefix = '', suffix = '', decimals = 1, length =
     if progress >= 1:
         print()
 
-WARMUP_TIME = 10 * 60 # 10 minutes
+WARMUP_TIME = 60 # 60 seconds
 NUM_ITER = 10
 
 if __name__ == "__main__":
@@ -88,6 +89,19 @@ if __name__ == "__main__":
     query_path = sys.argv[1]
     engines = sys.argv[2:]
     queries = list(read_queries(query_path))
+
+    details = {}
+    for engine in engines:
+      dirname = os.path.split(os.path.abspath(__file__))[0]
+      dirname = path.dirname(dirname)
+      dirname = path.join(dirname, "engines")
+      details_file = path.join(dirname, engine, "details.json")
+      if os.path.exists(details_file):
+        with open(details_file, "r") as f:
+          details[engine] = json.loads(f.read())
+      else:
+        details[engine] = []
+
     results = {}
     for command in COMMANDS:
         results_commands = {}
@@ -134,4 +148,4 @@ if __name__ == "__main__":
         print(results_commands.keys())
         results[command] = results_commands
     with open("results.json" , "w") as f:
-        json.dump(results, f, default=lambda obj: obj.__dict__)
+        json.dump({ "details": details, "results": results }, f, default=lambda obj: obj.__dict__)
