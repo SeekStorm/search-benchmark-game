@@ -1,0 +1,9 @@
+[
+  "Written in Rust.",
+  "Index is read from disk via mmap.",
+  "Doc-at-a-time.",
+  "Multi-sharded index.",
+  "N-gram indexing for fast phrase search.",
+  "Roaring bitmaps for document id compression.",
+  "Block-max WAND."
+]

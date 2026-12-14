@@ -50,10 +50,16 @@ environment:
  - Processor Intel(R) Core(TM) i7-13700H
  - SK hynix 2TB SSD PCIe 4.0 NVMe M.2
  - Ubuntu 24.04 LTS
+ - WSL 2 (Windows-Subsystem)
  - Rust 1.90
  - OpenJDK 21
 
 ## Engine specific detail
+
+### SeekStorm
+
+- [SeekStorm](https://github.com/SeekStorm/SeekStorm) license: Apache-2.0 language: Rust
+- Query cache is disabled.
 
 ### Lucene
 
@@ -68,10 +74,9 @@ environment:
 - Tantivy returns slightly more results because its tokenizer handles apostrophes differently.
 - Tantivy and Lucene both use BM25 and should return almost identical scores.
 
-### SeekStorm
+### Infino
 
-- [SeekStorm](https://github.com/SeekStorm/SeekStorm) license: Apache-2.0 language: Rust
-- Query cache is disabled.
+- [Infino](https://github.com/infino-ai/infino) license: Apache-2.0 language: Rust
 
 # Reproducing
 
@@ -97,6 +102,18 @@ Checkout the [Makefile](Makefile) for all available commands. You can adjust the
 Run `make corpus` to download and unzip the corpus used in the benchmark.
 ```
 make corpus
+```
+
+Run 'make clean' to delete any previous results
+
+```
+make clean
+```
+
+Run 'make compile' to compile the engines
+
+```
+make compile
 ```
 
 Run `make index` to create the indices for the engines.

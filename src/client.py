@@ -19,13 +19,8 @@ class SearchClient:
         print(cwd)
         self.process = subprocess.Popen(["make", "--no-print-directory", "serve"],
             cwd=cwd,
-
- # https://github.com/Tony-X/search-benchmark-game/issues/29
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        stdin=subprocess.PIPE,
-        bufsize=0, # no buffering
-        )
+            stdout=subprocess.PIPE,
+            stdin=subprocess.PIPE)
 
     def query(self, query, command):
         query_line = "%s\t%s\n" % (command, query)
@@ -80,8 +75,8 @@ def printProgressBar (progress, prefix = '', suffix = '', decimals = 1, length =
     if progress >= 1:
         print()
 
-WARMUP_TIME = 60 # 60 seconds
-NUM_ITER = 10
+WARMUP_TIME = int(os.environ.get('WARMUP_TIME', '60'))
+NUM_ITER = int(os.environ.get('NUM_ITER', '10'))
 
 if __name__ == "__main__":
     import sys
@@ -136,7 +131,8 @@ if __name__ == "__main__":
             for i in range(NUM_ITER):
                 for (query, count, duration) in drive(queries_shuffled, search_client, command):
                     if count is None:
-                        query_idx[query.query] = {count: -1, duration: []}
+                        query_idx[query.query]["count"] = -1
+                        query_idx[query.query]["duration"] = []
                     else:
                         query_idx[query.query]["count"] = count
                         query_idx[query.query]["duration"].append(duration)

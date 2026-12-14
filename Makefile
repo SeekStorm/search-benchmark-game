@@ -4,12 +4,12 @@ export
 WIKI_SRC = "https://www.dropbox.com/s/wwnfnu441w1ec9p/wiki-articles.json.bz2"
 
 COMMANDS ?=  TOP_10_COUNT TOP_10 COUNT
+QUERIES ?= queries.txt
 
-# ENGINES ?= tantivy-0.25 lucene-10.3.0 lucene-10.3.0-bp seekstorm-0.14.1 seekstorm-1.0.0
-# ENGINES ?= tantivy-0.25-multifield lucene-10.3.0-bp-multifield seekstorm-1.0.0-multifield
-ENGINES ?= tantivy-0.25 lucene-10.3.0-bp seekstorm-1.0.0
-# ENGINES ?= seekstorm-1.0.0 seekstorm-0.14.1
+ENGINES ?= seekstorm-5.4.0 tantivy-0.27 lucene-10.6.1-bp infino-0.13.6
 PORT ?= 8080
+WARMUP_TIME ?= 60
+NUM_ITER ?= 10
 
 help:
 	@grep '^[^#[:space:]].*:' Makefile
@@ -33,7 +33,7 @@ bench:
 	@echo "--- Benchmarking ---"
 	@rm -fr results
 	@mkdir results
-	@python3 src/client.py queries.txt $(ENGINES)
+	@python3 src/client.py "$(QUERIES)" $(ENGINES)
 
 compile:
 	@echo "--- Compiling binaries ---"
