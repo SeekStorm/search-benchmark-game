@@ -3,10 +3,10 @@ export
 
 WIKI_SRC = "https://www.dropbox.com/s/wwnfnu441w1ec9p/wiki-articles.json.bz2"
 
-COMMANDS ?=  TOP_10_COUNT TOP_10 COUNT
+COMMANDS ?=  TOP_10_COUNT TOP_100_COUNT TOP_1000_COUNT TOP_10 TOP_100 TOP_1000 COUNT
 QUERIES ?= queries.txt
 
-ENGINES ?= seekstorm-5.4.0 tantivy-0.27 lucene-10.6.1-bp infino-0.13.6
+ENGINES ?= seekstorm-5.4.1 tantivy-0.27 lucene-10.6.1-bp infino-0.13.6
 PORT ?= 8080
 WARMUP_TIME ?= 60
 NUM_ITER ?= 10

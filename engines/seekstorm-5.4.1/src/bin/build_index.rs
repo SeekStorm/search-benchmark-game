@@ -31,7 +31,6 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
         name: "test_index".to_string(),
         lexical_similarity: LexicalSimilarity::Bm25f,
         tokenizer: TokenizerType::AsciiAlphabetic,
-        frequent_words: FrequentwordType::English,
         access_type: AccessType::Mmap,
         segment_number_bits: 11,
         ngram_indexing: NgramSet::SingleTerm as u8
@@ -44,6 +43,8 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     };
 
     let index_arc = create_index(index_path, index_config, &schema, &[])
+        // set force_shard_number manually to the number of physical cores, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
+        //.force_shard_number(14)
         .mute(true)
         .await
         .expect("Failed to create index");

@@ -76,7 +76,7 @@ class Benchmark extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      mode: "TOP_10",
+      mode: "TOP_10_COUNT",
       tag: null
     };
   }
@@ -194,7 +194,7 @@ class Benchmark extends React.Component {
       <form>
         <fieldset>
           <label htmlFor="collectionField">Collection type</label>
-          <select id="collectionField" onChange={evt => this.handleChangeMode(evt)}>
+          <select id="collectionField" value={this.state.mode} onChange={evt => this.handleChangeMode(evt)}>
             {this.props.modes.map((mode) => <option value={mode} key={mode}>{mode}</option>)}
           </select>
           <label htmlFor="queryTagField">Type of Query</label>

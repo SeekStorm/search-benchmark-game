@@ -16,6 +16,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
 
     // open index
     let index_arc = open_index(Path::new(&args[1])).await.unwrap();
+    //set physical_cores manually `physical_cores:Some(14)`, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
     set_spin_config(SpinConfig { spin_window: Duration::from_micros(2000), ..Default::default()});
     let stdin = std::io::stdin();
 
