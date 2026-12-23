@@ -140,6 +140,19 @@ make serve
 And open the following in your browser: [http://localhost:8000/](http://localhost:8000/)
 
 
-# Adding another search engine
+## Engine configurations
 
-See `CONTRIBUTE.md`.
+Except for SeekStorm, we deliberately did not tune the engine setups ourselves,
+to avoid misconfiguring engines we know less well than their authors do.
+Apart from version updates, they are taken from:
+
+- **Lucene, Tantivy:** the upstream
+  [search-benchmark-game](https://github.com/quickwit-oss/search-benchmark-game/)
+- **Infino:** the Infino team's own
+  [fork](https://github.com/infino-ai/search-benchmark-game/tree/master/engines)
+
+## Adding or reconfiguring an engine
+
+Are you an engine author, or do you know an engine well? PRs that add an engine
+or improve an existing configuration, including multi-threaded setups, are very
+welcome. See [`CONTRIBUTE.md`](CONTRIBUTE.md).
