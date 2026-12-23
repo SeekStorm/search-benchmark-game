@@ -139,6 +139,22 @@ make serve
 
 And open the following in your browser: [http://localhost:8000/](http://localhost:8000/)
 
+### P99 latency
+
+The P99 calculation comes unchanged from the upstream Search Benchmark Game.
+It is a percentile across per-query averages (10 runs per query), not across
+individual requests.
+
+Warmup queries run before the measurement, so one-time costs such as populating
+the page cache and memory maps, or JIT compilation, are largely excluded. What
+remains are mainly occasional spikes, for example from OS background processes
+or, for engines on a garbage-collected runtime such as Java, GC pauses.
+Averaging dampens these spikes, whereas a per-request P99 counts them in full.
+
+The effect is small in the current results: P99 across all individual requests
+is 1-16% higher, depending on engine and command. For `TOP_10_COUNT`, the
+Lucene/SeekStorm ratio is 19.9x with per-query averages and 20.1x with
+individual requests. All individual timings are in `results.json`.
 
 ## Engine configurations
 
