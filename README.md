@@ -39,7 +39,7 @@ All tests are run once in order to make sure that
 - all of the data is loaded and in page cache
 - Java's JIT already kicked in.
 
-Test are run in a single thread.
+Queries are sent sequentially, one at a time. Engines may use multiple threads per query; see each engine's configuration.
 Out of 10 runs, we only retain the best score, so Garbage Collection likely does not matter.
 
 ### Benchmark environment
